@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="SkillVerse demo payment checkout">
+
+    <title>Checkout | SkillVerse</title>
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="checkout.css">
+</head>
+
+<body>
+
+    <!-- Accessibility -->
+
+    <a href="#main-content" class="skip-link">
+        Skip to main content
+    </a>
+
+    <!-- Header -->
+
+    <header class="checkout-header">
+
+        <nav class="container checkout-nav" aria-label="Checkout navigation">
+
+            <a href="index.html" class="logo">
+                Skill<span>Verse</span>
+            </a>
+
+            <span class="secure-label">
+                🔒 Demo Checkout
+            </span>
+
+            <a href="index.html#pricing" class="back-link">
+                ← Back to Plans
+            </a>
+
+        </nav>
+
+    </header>
+
+    <!-- Main Checkout -->
+
+    <main class="checkout-main" id="main-content">
+
+        <div class="container">
+
+            <div class="checkout-heading">
+
+                <span class="checkout-tag">
+                    YOUR LEARNING JOURNEY
+                </span>
+
+                <h1>Complete Your Enrollment</h1>
+
+                <p>
+                    Choose your payment method and start
+                    your learning journey with SkillVerse.
+                </p>
+
+            </div>
+
+            <aside class="demo-notice">
+                <strong>Demonstration Mode</strong>
+                <p>
+                    This is an educational checkout simulation.
+                    No real payments are processed.
+                    Do not enter real financial information.
+                </p>
+            </aside>
+
+            <!-- Plan Navigation -->
+
+            <nav class="plan-navigation" aria-label="Select learning plan">
+
+                <a href="#basic">Basic</a>
+                <a href="#pro">Pro</a>
+                <a href="#premium">Premium</a>
+
+            </nav>
+
+
+            <!-- ================= BASIC PLAN ================= -->
+
+            <section class="plan-panel" id="basic">
+
+                <div class="checkout-grid">
+
+                    <!-- Order Summary -->
+
+                    <article class="order-summary">
+
+                        <span class="plan-badge">FREE PLAN</span>
+
+                        <h2>Basic Membership</h2>
+
+                        <p>Start learning at your own pace.</p>
+
+                        <ul class="plan-benefits">
+                            <li>Access to 2 courses</li>
+                            <li>Python and Web Development</li>
+                            <li>Basic learning resources</li>
+                            <li>Community access</li>
+                        </ul>
+
+                        <div class="price-row">
+                            <span>Subscription</span>
+                            <span>₹0</span>
+                        </div>
+
+                        <div class="price-row">
+                            <span>Additional charges</span>
+                            <span>₹0</span>
+                        </div>
+
+                        <div class="total-row">
+                            <strong>Total Payable</strong>
+                            <strong>₹0</strong>
+                        </div>
+
+                    </article>
+
+                    <!-- Free Enrollment -->
+
+                    <article class="payment-card">
+
+                        <div class="payment-icon">🎓</div>
+
+                        <h2>Start Learning for Free</h2>
+
+                        <p>
+                            No payment is required for
+                            the Basic learning plan.
+                        </p>
+
+                        <form action="success.html#basic" method="get">
+
+                            <div class="form-group">
+
+                                <label for="basic-name">
+                                    Full Name
+                                </label>
+
+                                <input type="text" id="basic-name" placeholder="Enter a demo name" required>
+
+                            </div>
+
+                            <div class="form-group">
+
+                                <label for="basic-email">
+                                    Email Address
+                                </label>
+
+                                <input type="email" id="basic-email" placeholder="student@example.com" required>
+
+                            </div>
+
+                            <button type="submit" class="btn btn-primary pay-button">
+                                Activate Free Plan (Demo)
+                            </button>
+
+                        </form>
+
+                    </article>
+
+                </div>
+
+            </section>
+
+
+            <!-- ================= PRO PLAN ================= -->
+
+            <section class="plan-panel" id="pro">
+
+                <div class="checkout-grid">
+
+                    <!-- Order Summary -->
+
+                    <article class="order-summary">
+
+                        <span class="plan-badge">
+                            MOST POPULAR
+                        </span>
+
+                        <h2>Pro Membership</h2>
+
+                        <p>Unlock your full learning potential.</p>
+
+                        <ul class="plan-benefits">
+                            <li>Everything included in Basic</li>
+                            <li>Access to 4 courses</li>
+                            <li>Data Science and Cyber Security</li>
+                            <li>Course certificates</li>
+                            <li>Downloadable resources</li>
+                            <li>Priority support</li>
+                        </ul>
+
+                        <div class="price-row">
+                            <span>Monthly subscription</span>
+                            <span>₹499</span>
+                        </div>
+
+                        <div class="price-row">
+                            <span>Additional charges</span>
+                            <span>₹0</span>
+                        </div>
+
+                        <div class="total-row">
+                            <strong>Total Payable</strong>
+                            <strong>₹499</strong>
+                        </div>
+
+                        <small>Illustrative monthly pricing</small>
+
+                    </article>
+
+                    <!-- Payment Methods -->
+
+                    <article class="payment-card">
+
+                        <h2>Payment Details</h2>
+
+                        <p>Select your preferred payment method.</p>
+
+                        <form action="success.html#pro" method="get">
+
+                            <div class="form-group">
+
+                                <label for="pro-name">
+                                    Full Name
+                                </label>
+
+                                <input type="text" id="pro-name" placeholder="Enter a demo name" required>
+
+                            </div>
+
+                            <div class="form-group">
+
+                                <label for="pro-email">
+                                    Email Address
+                                </label>
+
+                                <input type="email" id="pro-email" placeholder="student@example.com" required>
+
+                            </div>
+
+                            <fieldset class="payment-methods">
+
+                                <legend>Select Payment Method</legend>
+
+                                <label class="payment-option">
+
+                                    <input type="radio" name="method" value="upi" required>
+
+                                    <span class="method-icon">📱</span>
+
+                                    <span>
+                                        <strong>UPI Payment</strong>
+                                        <small>Google Pay, PhonePe, Paytm</small>
+                                    </span>
+
+                                </label>
+
+                                <label class="payment-option">
+
+                                    <input type="radio" name="method" value="card">
+
+                                    <span class="method-icon">💳</span>
+
+                                    <span>
+                                        <strong>Credit / Debit Card</strong>
+                                        <small>Visa, Mastercard, RuPay</small>
+                                    </span>
+
+                                </label>
+
+                                <label class="payment-option">
+
+                                    <input type="radio" name="method" value="banking">
+
+                                    <span class="method-icon">🏦</span>
+
+                                    <span>
+                                        <strong>Net Banking</strong>
+                                        <small>Internet banking</small>
+                                    </span>
+
+                                </label>
+
+                                <label class="payment-option">
+
+                                    <input type="radio" name="method" value="wallet">
+
+                                    <span class="method-icon">👛</span>
+
+                                    <span>
+                                        <strong>Digital Wallet</strong>
+                                        <small>Wallet payment simulation</small>
+                                    </span>
+
+                                </label>
+
+                            </fieldset>
+
+                            <button type="submit" class="btn btn-primary pay-button">
+                                Simulate Payment — ₹499
+                            </button>
+
+                            <p class="payment-disclaimer">
+                                🔒 No actual payment will be deducted.
+                            </p>
+
+                        </form>
+
+                    </article>
+
+                </div>
+
+            </section>
+
+
+            <!-- ================= PREMIUM PLAN ================= -->
+
+            <section class="plan-panel" id="premium">
+
+                <div class="checkout-grid">
+
+                    <!-- Order Summary -->
+
+                    <article class="order-summary">
+
+                        <span class="plan-badge">
+                            PREMIUM ACCESS
+                        </span>
+
+                        <h2>Premium Membership</h2>
+
+                        <p>Take your career to the next level.</p>
+
+                        <ul class="plan-benefits">
+                            <li>Everything included in Pro</li>
+                            <li>Access to all 6 courses</li>
+                            <li>Artificial Intelligence and Machine Learning</li>
+                            <li>Personal mentorship</li>
+                            <li>Career guidance</li>
+                            <li>Exclusive projects</li>
+                        </ul>
+
+                        <div class="price-row">
+                            <span>Monthly subscription</span>
+                            <span>₹999</span>
+                        </div>
+
+                        <div class="price-row">
+                            <span>Additional charges</span>
+                            <span>₹0</span>
+                        </div>
+
+                        <div class="total-row">
+                            <strong>Total Payable</strong>
+                            <strong>₹999</strong>
+                        </div>
+
+                        <small>Illustrative monthly pricing</small>
+
+                    </article>
+
+                    <!-- Payment Methods -->
+
+                    <article class="payment-card">
+
+                        <h2>Payment Details</h2>
+
+                        <p>Select your preferred payment method.</p>
+
+                        <form action="success.html#premium" method="get">
+
+                            <div class="form-group">
+
+                                <label for="premium-name">
+                                    Full Name
+                                </label>
+
+                                <input type="text" id="premium-name" placeholder="Enter a demo name" required>
+
+                            </div>
+
+                            <div class="form-group">
+
+                                <label for="premium-email">
+                                    Email Address
+                                </label>
+
+                                <input type="email" id="premium-email" placeholder="student@example.com" required>
+
+                            </div>
+
+                            <fieldset class="payment-methods">
+
+                                <legend>Select Payment Method</legend>
+
+                                <label class="payment-option">
+
+                                    <input type="radio" name="method" value="upi" required>
+
+                                    <span class="method-icon">📱</span>
+
+                                    <span>
+                                        <strong>UPI Payment</strong>
+                                        <small>Google Pay, PhonePe, Paytm</small>
+                                    </span>
+
+                                </label>
+
+                                <label class="payment-option">
+
+                                    <input type="radio" name="method" value="card">
+
+                                    <span class="method-icon">💳</span>
+
+                                    <span>
+                                        <strong>Credit / Debit Card</strong>
+                                        <small>Visa, Mastercard, RuPay</small>
+                                    </span>
+
+                                </label>
+
+                                <label class="payment-option">
+
+                                    <input type="radio" name="method" value="banking">
+
+                                    <span class="method-icon">🏦</span>
+
+                                    <span>
+                                        <strong>Net Banking</strong>
+                                        <small>Internet banking</small>
+                                    </span>
+
+                                </label>
+
+                                <label class="payment-option">
+
+                                    <input type="radio" name="method" value="wallet">
+
+                                    <span class="method-icon">👛</span>
+
+                                    <span>
+                                        <strong>Digital Wallet</strong>
+                                        <small>Wallet payment simulation</small>
+                                    </span>
+
+                                </label>
+
+                            </fieldset>
+
+                            <button type="submit" class="btn btn-primary pay-button">
+                                Simulate Payment — ₹999
+                            </button>
+
+                            <p class="payment-disclaimer">
+                                🔒 No actual payment will be deducted.
+                            </p>
+
+                        </form>
+
+                    </article>
+
+                </div>
+
+            </section>
+
+
+            <!-- Default Plan Selection -->
+
+            <section class="default-panel">
+
+                <h2>Select Your Learning Plan</h2>
+
+                <p>
+                    Choose a plan above to continue
+                    with your enrollment.
+                </p>
+
+                <a href="#pro" class="btn btn-primary">
+                    Explore Pro Membership
+                </a>
+
+            </section>
+
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+
+    <footer class="checkout-footer">
+
+        <div class="container">
+
+            <p>&copy; 2026 SkillVerse. All rights reserved.</p>
+
+            <p>Educational Demo | Web Development I Capstone</p>
+
+            <p>No real transactions are processed.</p>
+
+        </div>
+
+    </footer>
+
+</body>
+
+</html>
