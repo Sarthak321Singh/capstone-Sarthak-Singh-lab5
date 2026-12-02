@@ -1,0 +1,824 @@
+
+/* ========================================
+   SKILLVERSE - DEMO PAYMENT GATEWAY
+======================================== */
+
+
+/* 1. CHECKOUT HEADER */
+
+.checkout-header {
+    background: var(--white);
+    border-bottom: 1px solid var(--border);
+    box-shadow: var(--shadow);
+}
+
+.checkout-nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    min-height: 80px;
+}
+
+.secure-label {
+    background: #d1fae5;
+    color: #065f46;
+    padding: 0.5rem 1rem;
+    border-radius: 50px;
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+.back-link {
+    color: var(--primary);
+    font-size: 0.9rem;
+    font-weight: 600;
+    transition: color 0.3s ease;
+}
+
+.back-link:hover {
+    color: var(--secondary);
+}
+
+
+/* 2. CHECKOUT MAIN SECTION */
+
+.checkout-main {
+    min-height: 80vh;
+    padding: 4rem 0;
+    background: linear-gradient(
+        135deg,
+        #eef2ff,
+        #f8fafc,
+        #faf5ff
+    );
+}
+
+.checkout-main .container {
+    max-width: 1100px;
+}
+
+.checkout-heading {
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+.checkout-tag {
+    display: inline-block;
+    background: #e0e7ff;
+    color: var(--primary-dark);
+    padding: 0.5rem 1.2rem;
+    border-radius: 50px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    margin-bottom: 1rem;
+}
+
+.checkout-heading h1 {
+    font-size: clamp(2rem, 5vw, 3rem);
+    font-weight: 800;
+    margin-bottom: 1rem;
+}
+
+.checkout-heading p {
+    color: var(--muted);
+    max-width: 650px;
+    margin: auto;
+}
+
+
+/* 3. DEMONSTRATION NOTICE */
+
+.demo-notice {
+    background: #fffbeb;
+    border: 1px solid #fcd34d;
+    border-left: 5px solid #d97706;
+    padding: 1rem 1.5rem;
+    border-radius: 10px;
+    margin-bottom: 2rem;
+    color: #92400e;
+}
+
+.demo-notice strong {
+    display: block;
+    margin-bottom: 0.3rem;
+}
+
+.demo-notice p {
+    font-size: 0.85rem;
+}
+
+
+/* 4. PLAN NAVIGATION */
+
+.plan-navigation {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-bottom: 2.5rem;
+}
+
+.plan-navigation a {
+    background: var(--white);
+    color: var(--primary);
+    border: 2px solid var(--primary);
+    padding: 0.7rem 2rem;
+    border-radius: 10px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.plan-navigation a:hover {
+    background: var(--primary);
+    color: var(--white);
+    transform: translateY(-3px);
+}
+
+
+/* 5. AUTOMATIC PLAN SELECTION */
+
+.plan-panel {
+    display: none;
+    scroll-margin-top: 1rem;
+}
+
+.plan-panel:target {
+    display: block;
+    animation: checkoutFadeIn 0.5s ease;
+}
+
+.plan-panel:target ~ .default-panel {
+    display: none;
+}
+
+
+/* Highlight selected plan */
+
+.checkout-main:has(#basic:target)
+.plan-navigation a[href="#basic"],
+
+.checkout-main:has(#pro:target)
+.plan-navigation a[href="#pro"],
+
+.checkout-main:has(#premium:target)
+.plan-navigation a[href="#premium"] {
+    background: var(--primary);
+    color: var(--white);
+}
+
+
+/* 6. CHECKOUT GRID */
+
+.checkout-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.3fr;
+    gap: 2rem;
+    align-items: start;
+}
+
+
+/* 7. ORDER SUMMARY */
+
+.order-summary {
+    background: var(--white);
+    padding: 2rem;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+}
+
+.plan-badge {
+    display: inline-block;
+    background: #e0e7ff;
+    color: var(--primary-dark);
+    padding: 0.4rem 1rem;
+    border-radius: 50px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    margin-bottom: 1rem;
+}
+
+.order-summary h2 {
+    font-size: 1.7rem;
+    margin-bottom: 0.7rem;
+}
+
+.order-summary > p {
+    color: var(--muted);
+    font-size: 0.9rem;
+}
+
+.plan-benefits {
+    list-style: none;
+    margin: 1.5rem 0;
+}
+
+.plan-benefits li {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    padding: 0.8rem 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 0.9rem;
+}
+
+.plan-benefits li::before {
+    content: "✓";
+    color: #047857;
+    font-weight: 700;
+}
+
+
+/* 8. PRICE SUMMARY */
+
+.price-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.8rem 0;
+    color: var(--muted);
+    font-size: 0.9rem;
+}
+
+.total-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    border-top: 2px solid var(--border);
+    padding-top: 1.5rem;
+    margin-top: 1rem;
+}
+
+.total-row strong:last-child {
+    font-size: 2rem;
+    color: var(--primary);
+}
+
+.order-summary > small {
+    display: block;
+    margin-top: 0.7rem;
+    color: var(--muted);
+}
+
+
+/* 9. PAYMENT CARD */
+
+.payment-card {
+    background: var(--white);
+    padding: 2rem;
+    border-radius: var(--radius);
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow);
+}
+
+.payment-card h2 {
+    font-size: 1.6rem;
+    margin-bottom: 0.7rem;
+}
+
+.payment-card > p {
+    color: var(--muted);
+    font-size: 0.9rem;
+    margin-bottom: 1.5rem;
+}
+
+.payment-icon {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 75px;
+    height: 75px;
+    background: #eef2ff;
+    border-radius: 20px;
+    font-size: 2.5rem;
+    margin-bottom: 1.5rem;
+}
+
+
+/* 10. PAYMENT FORM */
+
+.payment-card .form-group {
+    margin-bottom: 1.25rem;
+}
+
+.payment-card .form-group input {
+    background: var(--background);
+    border: 1px solid #94a3b8;
+    transition: all 0.3s ease;
+}
+
+.payment-card .form-group input:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 4px rgba(79, 70, 229, 0.1);
+}
+
+
+/* 11. PAYMENT METHODS */
+
+.payment-methods {
+    border: none;
+    min-width: 0;
+    margin: 1.5rem 0;
+}
+
+.payment-methods legend {
+    font-size: 1rem;
+    font-weight: 600;
+    margin-bottom: 1rem;
+}
+
+.payment-option {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    border: 2px solid var(--border);
+    border-radius: 12px;
+    padding: 1rem;
+    margin-bottom: 0.8rem;
+    cursor: pointer;
+    transition: all 0.25s ease;
+}
+
+.payment-option:hover {
+    border-color: var(--primary);
+    background: #f5f3ff;
+}
+
+.payment-option input[type="radio"] {
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+    accent-color: var(--primary);
+    cursor: pointer;
+}
+
+.payment-option:has(input:checked) {
+    border-color: var(--primary);
+    background: #eef2ff;
+    box-shadow: 0 3px 12px rgba(79, 70, 229, 0.1);
+}
+
+.payment-option:focus-within {
+    outline: 2px solid var(--primary);
+    outline-offset: 3px;
+}
+
+.method-icon {
+    font-size: 1.8rem;
+    flex-shrink: 0;
+}
+
+.payment-option strong {
+    display: block;
+    font-size: 0.95rem;
+    color: var(--dark);
+}
+
+.payment-option small {
+    display: block;
+    color: var(--muted);
+    font-size: 0.75rem;
+    margin-top: 0.2rem;
+}
+
+
+/* 12. PAYMENT BUTTON */
+
+.pay-button {
+    width: 100%;
+    padding: 1rem;
+    font-size: 1rem;
+    border-radius: 10px;
+}
+
+.pay-button:hover {
+    background: var(--primary-dark);
+    box-shadow: 0 8px 25px rgba(79, 70, 229, 0.3);
+}
+
+.payment-disclaimer {
+    text-align: center;
+    color: var(--muted);
+    font-size: 0.75rem;
+    margin-top: 1rem;
+}
+
+
+/* 13. DEFAULT PLAN PANEL */
+
+.default-panel {
+    max-width: 650px;
+    margin: auto;
+    background: var(--white);
+    padding: 3rem 2rem;
+    text-align: center;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+}
+
+.default-panel h2 {
+    margin-bottom: 1rem;
+}
+
+.default-panel p {
+    color: var(--muted);
+    margin-bottom: 1.5rem;
+}
+
+
+/* 14. CHECKOUT FOOTER */
+
+.checkout-footer {
+    background: var(--dark);
+    color: #cbd5e1;
+    text-align: center;
+    padding: 2rem 0;
+}
+
+.checkout-footer p {
+    font-size: 0.85rem;
+    margin: 0.4rem 0;
+}
+
+
+/* 15. KEYFRAME ANIMATION */
+
+@keyframes checkoutFadeIn {
+
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+}
+
+
+/* 16. TABLET RESPONSIVENESS */
+
+@media (max-width: 1023px) {
+
+    .checkout-grid {
+        gap: 1.5rem;
+    }
+
+    .order-summary,
+    .payment-card {
+        padding: 1.5rem;
+    }
+
+}
+
+
+/* 17. MOBILE RESPONSIVENESS */
+
+@media (max-width: 768px) {
+
+    .checkout-nav {
+        flex-direction: column;
+        padding: 1.2rem 0;
+        gap: 0.8rem;
+    }
+
+    .checkout-main {
+        padding: 2.5rem 0;
+    }
+
+    .checkout-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .checkout-heading h1 {
+        font-size: 2.2rem;
+    }
+
+    .plan-navigation {
+        gap: 0.7rem;
+    }
+
+    .plan-navigation a {
+        flex: 1;
+        text-align: center;
+        padding: 0.7rem 1rem;
+    }
+
+    .order-summary,
+    .payment-card {
+        padding: 1.5rem;
+    }
+
+}
+
+
+/* 18. SMALL MOBILE RESPONSIVENESS */
+
+@media (max-width: 480px) {
+
+    .checkout-heading h1 {
+        font-size: 1.9rem;
+    }
+
+    .checkout-heading p {
+        font-size: 0.9rem;
+    }
+
+    .order-summary,
+    .payment-card {
+        padding: 1.2rem;
+    }
+
+    .payment-option {
+        gap: 0.7rem;
+        padding: 0.8rem;
+    }
+
+    .method-icon {
+        font-size: 1.5rem;
+    }
+
+    .total-row strong:last-child {
+        font-size: 1.7rem;
+    }
+
+    .demo-notice {
+        padding: 1rem;
+    }
+
+    .pay-button {
+        font-size: 0.9rem;
+    }
+
+}
+
+
+/* 19. ACCESSIBILITY - REDUCED MOTION */
+
+@media (prefers-reduced-motion: reduce) {
+
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+
+}
+
+
+/* ========================================
+   20. PAYMENT CONFIRMATION PAGE
+======================================== */
+
+.success-main {
+    min-height: 80vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 4rem 0;
+    background: linear-gradient(
+        135deg,
+        #eef2ff,
+        #f0fdf4,
+        #faf5ff
+    );
+}
+
+
+/* 21. CONFIRMATION CARD */
+
+.success-card {
+    max-width: 650px;
+    margin: 0 auto;
+    padding: 3rem;
+    background: var(--white);
+    border-radius: 24px;
+    border: 1px solid var(--border);
+    box-shadow: 0 15px 50px rgba(15, 23, 42, 0.1);
+    text-align: center;
+    animation: successFadeIn 0.6s ease;
+}
+
+
+/* 22. PLAN VISIBILITY */
+
+.confirmation-panel {
+    display: none;
+}
+
+.confirmation-panel:target {
+    display: block;
+}
+
+.confirmation-panel:target ~ .confirmation-default {
+    display: none;
+}
+
+
+/* 23. ANIMATED SUCCESS ICON */
+
+.success-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100px;
+    height: 100px;
+    margin: 0 auto 1.5rem;
+    border-radius: 50%;
+    background: #d1fae5;
+    color: #047857;
+    border: 3px solid #10b981;
+    font-size: 3.5rem;
+    font-weight: 700;
+    animation: successPop 0.7s ease;
+}
+
+.default-icon {
+    background: #fef3c7;
+    color: #92400e;
+    border-color: #d97706;
+}
+
+
+/* 24. SUCCESS HEADING */
+
+.success-badge {
+    display: inline-block;
+    background: #d1fae5;
+    color: #065f46;
+    padding: 0.5rem 1rem;
+    border-radius: 50px;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    margin-bottom: 1.2rem;
+}
+
+.success-card h1 {
+    font-size: clamp(1.8rem, 5vw, 2.5rem);
+    font-weight: 800;
+    margin-bottom: 1rem;
+}
+
+.success-description {
+    color: var(--muted);
+    font-size: 0.95rem;
+    margin-bottom: 2rem;
+}
+
+
+/* 25. PAYMENT RECEIPT */
+
+.receipt {
+    background: var(--background);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 1.5rem;
+    text-align: left;
+    margin-bottom: 2rem;
+}
+
+.receipt h2 {
+    font-size: 1.2rem;
+    margin-bottom: 1rem;
+}
+
+.receipt-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.9rem 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 0.9rem;
+}
+
+.receipt-row:last-child {
+    border-bottom: none;
+}
+
+.receipt-row span {
+    color: var(--muted);
+}
+
+.receipt-row strong {
+    color: var(--dark);
+    text-align: right;
+}
+
+.receipt-row .status-success {
+    color: #047857;
+}
+
+
+/* 26. ACTION BUTTONS */
+
+.success-actions {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.success-note {
+    font-size: 0.75rem;
+    color: var(--muted);
+    margin-top: 1.5rem;
+}
+
+
+/* 27. SUCCESS ANIMATIONS */
+
+@keyframes successPop {
+
+    0% {
+        transform: scale(0);
+        opacity: 0;
+    }
+
+    70% {
+        transform: scale(1.15);
+        opacity: 1;
+    }
+
+    100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+
+}
+
+@keyframes successFadeIn {
+
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+}
+
+
+/* 28. MOBILE RESPONSIVENESS */
+
+@media (max-width: 768px) {
+
+    .success-main {
+        padding: 2.5rem 0;
+    }
+
+    .success-card {
+        padding: 2rem;
+    }
+
+    .success-icon {
+        width: 85px;
+        height: 85px;
+        font-size: 3rem;
+    }
+
+}
+
+@media (max-width: 480px) {
+
+    .success-card {
+        padding: 1.5rem;
+        border-radius: 16px;
+    }
+
+    .receipt {
+        padding: 1rem;
+    }
+
+    .receipt-row {
+        font-size: 0.8rem;
+    }
+
+    .success-actions {
+        flex-direction: column;
+    }
+
+    .success-actions .btn {
+        width: 100%;
+    }
+
+    .success-badge {
+        font-size: 0.65rem;
+    }
+
+}
